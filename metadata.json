@@ -1,0 +1,6 @@
+{
+  "name": "PIT (پیتۆ) - یاری پرسیار و وەڵام",
+  "description": "یارییەکی مۆدێرنی پرسیار و وەڵامی بەکۆمەڵ بە زمانی کوردی سۆرانی بۆ هاوڕێیان و خێزان.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
