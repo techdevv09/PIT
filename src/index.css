@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Noto Kufi Arabic", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Vazirmatn", "Noto Kufi Arabic", system-ui, sans-serif;
+}
+
+:root,
+[data-theme="classic"] {
+  --bg-base: #16133a;
+  --bg-gradient:
+    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.42), transparent 46%),
+    radial-gradient(circle at 85% 12%, rgba(37, 99, 235, 0.48), transparent 44%),
+    radial-gradient(circle at 75% 88%, rgba(225, 29, 72, 0.24), transparent 42%),
+    linear-gradient(155deg, #1b1647 0%, #2d1462 42%, #172554 100%);
+  --header-bg: rgba(24, 19, 66, 0.78);
+  --sticky-bg: rgba(23, 18, 61, 0.94);
+  --modal-bg: #1b1647;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --card-shadow: rgba(7, 5, 28, 0.65);
+  --cta-bg: linear-gradient(180deg, #ff3b4f 0%, #dc2626 100%);
+  --cta-text: #ffffff;
+  --cta-shadow: rgba(220, 38, 38, 0.72);
+  --cta-edge: #991b1b;
+  --progress-bar: linear-gradient(to left, #f43f5e, #ec4899, #38bdf8);
+  --accent-text: #fb7185;
+}
+
+[data-theme="fire"] {
+  --bg-base: #0d0608;
+  --bg-gradient:
+    radial-gradient(circle at 18% 12%, rgba(220, 38, 38, 0.36), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(234, 88, 12, 0.3), transparent 42%),
+    radial-gradient(circle at 70% 88%, rgba(185, 28, 28, 0.32), transparent 46%),
+    linear-gradient(160deg, #09090b 0%, #1c0b10 48%, #3b0a10 100%);
+  --header-bg: rgba(15, 7, 10, 0.84);
+  --sticky-bg: rgba(16, 7, 10, 0.95);
+  --modal-bg: #1f0d12;
+  --card-bg: rgba(255, 255, 255, 0.065);
+  --card-border: rgba(254, 202, 202, 0.14);
+  --card-shadow: rgba(0, 0, 0, 0.78);
+  --cta-bg: linear-gradient(180deg, #fb923c 0%, #dc2626 100%);
+  --cta-text: #ffffff;
+  --cta-shadow: rgba(234, 88, 12, 0.65);
+  --cta-edge: #7f1d1d;
+  --progress-bar: linear-gradient(to left, #facc15, #f97316, #dc2626);
+  --accent-text: #fb923c;
+}
+
+[data-theme="newroz"] {
+  --bg-base: #062118;
+  --bg-gradient:
+    radial-gradient(circle at 16% 14%, rgba(250, 204, 21, 0.24), transparent 42%),
+    radial-gradient(circle at 84% 16%, rgba(16, 185, 129, 0.4), transparent 46%),
+    radial-gradient(circle at 68% 88%, rgba(217, 119, 6, 0.22), transparent 42%),
+    linear-gradient(155deg, #052016 0%, #064e3b 48%, #065f46 100%);
+  --header-bg: rgba(5, 32, 22, 0.82);
+  --sticky-bg: rgba(5, 32, 22, 0.94);
+  --modal-bg: #0a2b20;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(253, 230, 138, 0.2);
+  --card-shadow: rgba(2, 22, 15, 0.72);
+  --cta-bg: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  --cta-text: #0f172a;
+  --cta-shadow: rgba(245, 158, 11, 0.58);
+  --cta-edge: #b45309;
+  --progress-bar: linear-gradient(to left, #fde047, #34d399, #10b981);
+  --accent-text: #fde047;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 260ms ease;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: #f8fafc;
+    transition: background 280ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.stage-header {
+  background: var(--header-bg);
+}
+
+.stage-sticky {
+  background: var(--sticky-bg);
+}
+
+.stage-modal {
+  background: var(--modal-bg);
+}
+
+.stage-progress-fill {
+  background: var(--progress-bar);
+}
+
+.stage-accent-text {
+  color: var(--accent-text);
+}
+
+.stage-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 45px -18px var(--card-shadow);
+  border: 1px solid var(--card-border);
+}
+
+.cta-red {
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  box-shadow:
+    0 10px 24px -8px var(--cta-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 var(--cta-edge);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 140ms ease;
+}
+
+.cta-red:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.cta-red:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 4px 12px -4px var(--cta-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 0 var(--cta-edge);
+}
+
+.cta-red:disabled {
+  background: rgba(148, 163, 184, 0.22);
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: not-allowed;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes answer-correct {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.03); }
+  70% { transform: scale(0.99); }
+  100% { transform: scale(1); }
+}
+
+@keyframes answer-wrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(7px); }
+  40% { transform: translateX(-7px); }
+  60% { transform: translateX(5px); }
+  80% { transform: translateX(-4px); }
+}
+
+@keyframes timer-urgent {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes float-badge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-card-enter {
+  animation: card-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-answer-correct {
+  animation: answer-correct 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-answer-wrong {
+  animation: answer-wrong 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-timer-urgent {
+  animation: timer-urgent 650ms ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: float-badge 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-answer-correct,
+  .animate-answer-wrong,
+  .animate-timer-urgent,
+  .animate-float-badge {
+    animation: none !important;
+  }
+}
